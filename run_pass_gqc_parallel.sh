@@ -4,14 +4,14 @@ set -euo pipefail
 
 python_bin="${PYTHON_BIN:-python}"
 ep_table="${EP_TABLE:-results/pass_gqc_r2_extended/ep_table.csv}"
-output_root="${1:-results/pass_gqc/parallel2_sweep}"
+output_root="${1:-results/pass_gqc/parallel4v2_sweep}"
 property_cycles="${PROPERTY_CYCLES:-0.5}"
 benchmark_cycles="${BENCHMARK_CYCLES:-0.5}"
 xor_parity_cycles="${XOR_PARITY_CYCLES:-1.0}"
 
 properties=(
-  #memory_capacity memory_capacity_null nonlinear_memory_capacity 
-  nonlinear_memory_capacity_null
+  memory_capacity memory_capacity_null 
+  nonlinear_memory_capacity nonlinear_memory_capacity_null
   cross_memory_capacity cross_memory_capacity_null
   kernel_rank generalization_rank effective_dimension
   voltage_decay fading_memory_convergence
@@ -21,9 +21,9 @@ common=(
   --ep-table "$ep_table"
   --design-indices 37 5
   --xi2 0.5 1 2 4 8 12
-  --modes graphene matched_linear
+  --modes graphene #matched_linear
   --seeds 42 43 44
-  --n-dimers 2
+  --n-dimers 4
   --routing interleaved
   --ordering age
   --symbols 3000 --washout 300 --train-ratio 0.8
