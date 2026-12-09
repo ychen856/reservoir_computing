@@ -121,7 +121,7 @@ def plot_constellation(stem,values,labels,z,title):
  import matplotlib
  matplotlib.use('Agg')
  import matplotlib.pyplot as plt
- fig,ax=plt.subplots(figsize=(6,5));ax.scatter(values[:,0],values[:,1],c=labels,cmap='tab20',s=9,alpha=.6);ax.scatter(z.real,z.imag,c='black',marker='x',s=55,label='Ideal symbols');ax.set(xlabel='Estimated I',ylabel='Estimated Q',title=title);ax.set_aspect('equal',adjustable='datalim');ax.grid(alpha=.25);ax.legend();fig.tight_layout()
+ fig,ax=plt.subplots(figsize=(6,5));ax.scatter(values[:,0],values[:,1],c=labels,cmap='tab20',s=9,alpha=.6);ax.scatter(z.real,z.imag,c='black',marker='x',s=55,label='Ideal symbols');ax.set(xlabel='Estimated I',ylabel='Estimated Q',title=title);ax.set_aspect('equal',adjustable='datalim');ax.grid(alpha=.25);fig.tight_layout()#ax.legend();
  for ext in ['png','pdf']:fig.savefig(str(stem)+'.'+ext,dpi=220)
  plt.close(fig)
 if __name__=='__main__':
